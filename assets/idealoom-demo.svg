@@ -1,0 +1,603 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3500 2800" role="img" aria-labelledby="title description">
+  <title id="title">IdeaLoom · 思织图谱</title>
+  <desc id="description">六张主线卡片依次展开，分支将决定、依据、问题与灵感连接在一起。Six decisions form a main path as supporting ideas and open questions branch out.</desc>
+  <style>
+  svg { font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-weight:600 }
+  text{white-space:pre}
+  .lc-body{fill:#202329;font-size:22px}
+  .lc-type{fill:#606571;font-size:20px}
+  .lc-tag{fill:#edeff2}
+  .lc-badge{fill:#606776;font-size:16px}
+  .lc-paper{fill:white;stroke:#dfe2e7;stroke-width:1.7}
+  .lc-card.main .lc-paper{stroke:#7251d9}
+  .lc-card.main .lc-tag{fill:#f3f0fb}
+  .lc-card.main .lc-badge{fill:#7152d5}
+  .lc-card.idea .lc-paper{fill:#f8f8f6;stroke:#e3dfd8}
+  .lc-card.idea .lc-tag{fill:#efede7}
+  .lc-card.idea .lc-badge{fill:#74674f}
+  .lc-edge>path{stroke:#868c95;stroke-width:2.5}
+  .lc-edge.main>path{stroke:#7051c9;stroke-width:4}
+  .lc-edge.hint>path{stroke:#a49781;stroke-width:2;stroke-dasharray:4 10}
+  .lc-edge.soft>path{stroke:#c6c8cb}
+  @media (prefers-reduced-motion: no-preference) {
+    .camera, .build, .lc-edge, .lc-card, .lc-edge>path, .lc-edge>g {
+      animation:var(--reveal,none) 10900ms linear -8450ms infinite;
+    }
+    .camera { animation-name:camera; transform-origin:0 0 }
+    .build { animation-name:clear }
+    .lc-edge>path { animation-name:var(--path,none) }
+    .lc-edge>path[pathLength] { stroke-dasharray:1 1 }
+    .lc-edge>g { animation-name:var(--label,none) }
+    @keyframes camera {
+      0% { transform:translateY(-6244.74px) scale(4.60526); }
+      1.7431% { transform:translateY(-6244.74px) scale(4.60526); }
+      2.2018% { transform:translateY(-5466.29px) scale(4.13632); }
+      2.844% { transform:translateY(-4609.56px) scale(3.62022); }
+      3.4862% { transform:translateY(-3942.91px) scale(3.21862); }
+      4.1284% { transform:translateY(-3409.4px) scale(2.89723); }
+      4.7706% { transform:translateY(-2972.76px) scale(2.63419); }
+      5.4128% { transform:translateY(-2608.81px) scale(2.41495); }
+      6.055% { transform:translateY(-2300.79px) scale(2.22939); }
+      6.6972% { transform:translateY(-2036.72px) scale(2.07031); }
+      7.3394% { transform:translateY(-1807.83px) scale(1.93243); }
+      7.9817% { transform:translateY(-1607.52px) scale(1.81176); }
+      8.6239% { transform:translateY(-1430.76px) scale(1.70528); }
+      9.2661% { transform:translateY(-1273.62px) scale(1.61062); }
+      9.9083% { transform:translateY(-1133.01px) scale(1.52591); }
+      10.5505% { transform:translateY(-1006.46px) scale(1.44967); }
+      11.1927% { transform:translateY(-891.94px) scale(1.38069); }
+      11.8349% { transform:translateY(-787.83px) scale(1.31797); }
+      12.4771% { transform:translateY(-692.77px) scale(1.2607); }
+      13.1193% { transform:translateY(-605.62px) scale(1.20821); }
+      13.7615% { transform:translateY(-525.44px) scale(1.15991); }
+      14.4037% { transform:translateY(-451.43px) scale(1.11532); }
+      15.0459% { transform:translateY(-381.06px) scale(1.07403); }
+      15.6881% { transform:translateY(-309.51px) scale(1.0357); }
+      16.3303% { transform:translateY(-237.54px) scale(1); }
+      17.156% { transform:translateY(-214.39px) scale(1); }
+      18.4404% { transform:translateY(-168.48px) scale(1); }
+      19.4495% { transform:translateY(-128.14px) scale(1); }
+      20.8257% { transform:translateY(-74.1px) scale(1); }
+      22.0183% { transform:translateY(-34.54px) scale(1); }
+      23.0275% { transform:translateY(-10.97px) scale(1); }
+      24.2202% { transform:translateY(0px) scale(1); }
+      90.1835% { transform:translateY(0px) scale(1); animation-timing-function:ease-in-out; }
+      100% { transform:translateY(-6244.74px) scale(4.60526); }
+    }
+    @keyframes clear { 0%, 90.0917% { opacity:1 } 95.4128%, 100% { opacity:0 } }
+    @keyframes card1 { 0%, 4.0367% { opacity:0; translate:0 16px } 5.9633%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge1 { 0%, 1.789% { opacity:0 } 2.5994%, 100% { opacity:1 } }
+    @keyframes path1 { 0%, 1.789% { stroke-dashoffset:1; marker-end:none } 4.0743% { marker-end:none } 4.0767% { marker-end:var(--arrow) } 4.2202%, 100% { stroke-dashoffset:0; marker-end:var(--arrow) } }
+    @keyframes label1 { 0%, 2.956% { opacity:0 } 4.05%, 100% { opacity:1 } }
+    @keyframes card2 { 0%, 7.156% { opacity:0; translate:0 16px } 9.0826%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge2 { 0%, 4.9083% { opacity:0 } 5.7187%, 100% { opacity:1 } }
+    @keyframes path2 { 0%, 4.9083% { stroke-dashoffset:1; marker-end:none } 7.1936% { marker-end:none } 7.196% { marker-end:var(--arrow) } 7.3394%, 100% { stroke-dashoffset:0; marker-end:var(--arrow) } }
+    @keyframes label2 { 0%, 6.0752% { opacity:0 } 7.1693%, 100% { opacity:1 } }
+    @keyframes card3 { 0%, 10.2752% { opacity:0; translate:0 16px } 12.2018%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge3 { 0%, 8.0275% { opacity:0 } 8.8379%, 100% { opacity:1 } }
+    @keyframes path3 { 0%, 8.0275% { stroke-dashoffset:1; marker-end:none } 10.3128% { marker-end:none } 10.3153% { marker-end:var(--arrow) } 10.4587%, 100% { stroke-dashoffset:0; marker-end:var(--arrow) } }
+    @keyframes label3 { 0%, 9.1945% { opacity:0 } 10.2885%, 100% { opacity:1 } }
+    @keyframes card4 { 0%, 13.3945% { opacity:0; translate:0 16px } 15.3211%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge4 { 0%, 11.1468% { opacity:0 } 11.9572%, 100% { opacity:1 } }
+    @keyframes path4 { 0%, 11.1468% { stroke-dashoffset:1; marker-end:none } 13.4321% { marker-end:none } 13.4345% { marker-end:var(--arrow) } 13.578%, 100% { stroke-dashoffset:0; marker-end:var(--arrow) } }
+    @keyframes label4 { 0%, 12.3138% { opacity:0 } 13.4078%, 100% { opacity:1 } }
+    @keyframes card5 { 0%, 16.5138% { opacity:0; translate:0 16px } 18.4404%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge5 { 0%, 14.2661% { opacity:0 } 15.0765%, 100% { opacity:1 } }
+    @keyframes path5 { 0%, 14.2661% { stroke-dashoffset:1; marker-end:none } 16.5514% { marker-end:none } 16.5538% { marker-end:var(--arrow) } 16.6972%, 100% { stroke-dashoffset:0; marker-end:var(--arrow) } }
+    @keyframes label5 { 0%, 15.433% { opacity:0 } 16.5271%, 100% { opacity:1 } }
+    @keyframes card6 { 0%, 18.4404% { opacity:0; translate:0 16px } 20.367%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge6 { 0%, 17.3853% { opacity:0 } 17.844%, 100% { opacity:1 } }
+    @keyframes path6 { 0%, 17.3853% { stroke-dashoffset:1; marker-end:none } 18.6789% { marker-end:none } 18.6803% { marker-end:var(--arrow) } 18.7615%, 100% { stroke-dashoffset:0; marker-end:var(--arrow) } }
+    @keyframes card7 { 0%, 19.633% { opacity:0; translate:0 16px } 21.5596%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge7 { 0%, 18.578% { opacity:0 } 19.0367%, 100% { opacity:1 } }
+    @keyframes path7 { 0%, 18.578% { stroke-dashoffset:1; marker-end:none } 19.8716% { marker-end:none } 19.8729% { marker-end:var(--arrow) } 19.9541%, 100% { stroke-dashoffset:0; marker-end:var(--arrow) } }
+    @keyframes label7 { 0%, 19.2385% { opacity:0 } 19.8578%, 100% { opacity:1 } }
+    @keyframes card8 { 0%, 20.8257% { opacity:0; translate:0 16px } 22.7523%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge8 { 0%, 19.7706% { opacity:0 } 20.2294%, 100% { opacity:1 } }
+    @keyframes path8 { 0%, 19.7706% { stroke-dashoffset:1; marker-end:none } 21.0642% { marker-end:none } 21.0656% { marker-end:var(--arrow) } 21.1468%, 100% { stroke-dashoffset:0; marker-end:var(--arrow) } }
+    @keyframes label8 { 0%, 20.4312% { opacity:0 } 21.0505%, 100% { opacity:1 } }
+    @keyframes card9 { 0%, 22.0183% { opacity:0; translate:0 16px } 23.945%, 100% { opacity:1; translate:0 0 } }
+    @keyframes card10 { 0%, 23.211% { opacity:0; translate:0 16px } 25.1376%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge10 { 0%, 22.156% { opacity:0 } 22.6147%, 100% { opacity:1 } }
+    @keyframes path10 { 0%, 22.156% { stroke-dashoffset:1; marker-end:none } 23.4495% { marker-end:none } 23.4509% { marker-end:var(--arrow) } 23.5321%, 100% { stroke-dashoffset:0; marker-end:var(--arrow) } }
+    @keyframes label10 { 0%, 22.8165% { opacity:0 } 23.4358%, 100% { opacity:1 } }
+    @keyframes card11 { 0%, 24.4037% { opacity:0; translate:0 16px } 26.3303%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge11 { 0%, 23.3486% { opacity:0 } 23.8073%, 100% { opacity:1 } }
+    @keyframes label11 { 0%, 24.0092% { opacity:0 } 24.6284%, 100% { opacity:1 } }
+    @keyframes card12 { 0%, 25.5963% { opacity:0; translate:0 16px } 27.5229%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge12 { 0%, 24.5413% { opacity:0 } 25%, 100% { opacity:1 } }
+    @keyframes path12 { 0%, 24.5413% { stroke-dashoffset:1; marker-end:none } 25.8349% { marker-end:none } 25.8362% { marker-end:var(--arrow) } 25.9174%, 100% { stroke-dashoffset:0; marker-end:var(--arrow) } }
+    @keyframes label12 { 0%, 25.2018% { opacity:0 } 25.8211%, 100% { opacity:1 } }
+    @keyframes card13 { 0%, 26.789% { opacity:0; translate:0 16px } 28.7156%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge13 { 0%, 25.7339% { opacity:0 } 26.1927%, 100% { opacity:1 } }
+    @keyframes path13 { 0%, 25.7339% { stroke-dashoffset:1; marker-end:none } 27.0275% { marker-end:none } 27.0289% { marker-end:var(--arrow) } 27.1101%, 100% { stroke-dashoffset:0; marker-end:var(--arrow) } }
+    @keyframes label13 { 0%, 26.3945% { opacity:0 } 27.0138%, 100% { opacity:1 } }
+    @keyframes card14 { 0%, 27.9817% { opacity:0; translate:0 16px } 29.9083%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge14 { 0%, 26.9266% { opacity:0 } 27.3853%, 100% { opacity:1 } }
+    @keyframes path14 { 0%, 26.9266% { stroke-dashoffset:1; marker-end:none } 28.2202% { marker-end:none } 28.2216% { marker-end:var(--arrow) } 28.3028%, 100% { stroke-dashoffset:0; marker-end:var(--arrow) } }
+    @keyframes label14 { 0%, 27.5872% { opacity:0 } 28.2064%, 100% { opacity:1 } }
+    @keyframes card15 { 0%, 29.1743% { opacity:0; translate:0 16px } 31.1009%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge15 { 0%, 28.1193% { opacity:0 } 28.578%, 100% { opacity:1 } }
+    @keyframes path15 { 0%, 28.1193% { stroke-dashoffset:1; marker-end:none } 29.4128% { marker-end:none } 29.4142% { marker-end:var(--arrow) } 29.4954%, 100% { stroke-dashoffset:0; marker-end:var(--arrow) } }
+    @keyframes label15 { 0%, 28.7798% { opacity:0 } 29.3991%, 100% { opacity:1 } }
+    @keyframes card16 { 0%, 30.367% { opacity:0; translate:0 16px } 32.2936%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge16 { 0%, 29.3119% { opacity:0 } 29.7706%, 100% { opacity:1 } }
+    @keyframes path16 { 0%, 29.3119% { stroke-dashoffset:1; marker-end:none } 30.6055% { marker-end:none } 30.6069% { marker-end:var(--arrow) } 30.6881%, 100% { stroke-dashoffset:0; marker-end:var(--arrow) } }
+    @keyframes label16 { 0%, 29.9725% { opacity:0 } 30.5917%, 100% { opacity:1 } }
+    @keyframes card17 { 0%, 31.5596% { opacity:0; translate:0 16px } 33.4862%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge17 { 0%, 30.5046% { opacity:0 } 30.9633%, 100% { opacity:1 } }
+    @keyframes path17 { 0%, 30.5046% { stroke-dashoffset:1; marker-end:none } 31.7982% { marker-end:none } 31.7995% { marker-end:var(--arrow) } 31.8807%, 100% { stroke-dashoffset:0; marker-end:var(--arrow) } }
+    @keyframes label17 { 0%, 31.1651% { opacity:0 } 31.7844%, 100% { opacity:1 } }
+    @keyframes card18 { 0%, 32.7523% { opacity:0; translate:0 16px } 34.6789%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge18 { 0%, 31.6972% { opacity:0 } 32.156%, 100% { opacity:1 } }
+    @keyframes path18 { 0%, 31.6972% { stroke-dashoffset:1; marker-end:none } 32.9908% { marker-end:none } 32.9922% { marker-end:var(--arrow) } 33.0734%, 100% { stroke-dashoffset:0; marker-end:var(--arrow) } }
+    @keyframes label18 { 0%, 32.3578% { opacity:0 } 32.9771%, 100% { opacity:1 } }
+    @keyframes card19 { 0%, 33.945% { opacity:0; translate:0 16px } 35.8716%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge19 { 0%, 32.8899% { opacity:0 } 33.3486%, 100% { opacity:1 } }
+    @keyframes label19 { 0%, 33.5505% { opacity:0 } 34.1697%, 100% { opacity:1 } }
+    @keyframes card20 { 0%, 35.1376% { opacity:0; translate:0 16px } 37.0642%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge20 { 0%, 34.0826% { opacity:0 } 34.5413%, 100% { opacity:1 } }
+    @keyframes path20 { 0%, 34.0826% { stroke-dashoffset:1; marker-end:none } 35.3761% { marker-end:none } 35.3775% { marker-end:var(--arrow) } 35.4587%, 100% { stroke-dashoffset:0; marker-end:var(--arrow) } }
+    @keyframes label20 { 0%, 34.7431% { opacity:0 } 35.3624%, 100% { opacity:1 } }
+    @keyframes card21 { 0%, 36.3303% { opacity:0; translate:0 16px } 38.2569%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge21 { 0%, 35.2752% { opacity:0 } 35.7339%, 100% { opacity:1 } }
+    @keyframes path21 { 0%, 35.2752% { stroke-dashoffset:1; marker-end:none } 36.5688% { marker-end:none } 36.5702% { marker-end:var(--arrow) } 36.6514%, 100% { stroke-dashoffset:0; marker-end:var(--arrow) } }
+    @keyframes label21 { 0%, 35.9358% { opacity:0 } 36.555%, 100% { opacity:1 } }
+    @keyframes card22 { 0%, 37.5229% { opacity:0; translate:0 16px } 39.4495%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge22 { 0%, 36.4679% { opacity:0 } 36.9266%, 100% { opacity:1 } }
+    @keyframes path22 { 0%, 36.4679% { stroke-dashoffset:1; marker-end:none } 37.7615% { marker-end:none } 37.7628% { marker-end:var(--arrow) } 37.844%, 100% { stroke-dashoffset:0; marker-end:var(--arrow) } }
+    @keyframes label22 { 0%, 37.1284% { opacity:0 } 37.7477%, 100% { opacity:1 } }
+    @keyframes card23 { 0%, 38.7156% { opacity:0; translate:0 16px } 40.6422%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge23 { 0%, 37.6606% { opacity:0 } 38.1193%, 100% { opacity:1 } }
+    @keyframes path23 { 0%, 37.6606% { stroke-dashoffset:1; marker-end:none } 38.9541% { marker-end:none } 38.9555% { marker-end:var(--arrow) } 39.0367%, 100% { stroke-dashoffset:0; marker-end:var(--arrow) } }
+    @keyframes label23 { 0%, 38.3211% { opacity:0 } 38.9404%, 100% { opacity:1 } }
+    @keyframes card24 { 0%, 39.9083% { opacity:0; translate:0 16px } 41.8349%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge24 { 0%, 38.8532% { opacity:0 } 39.3119%, 100% { opacity:1 } }
+    @keyframes label24 { 0%, 39.5138% { opacity:0 } 40.133%, 100% { opacity:1 } }
+    @keyframes card25 { 0%, 41.1009% { opacity:0; translate:0 16px } 43.0275%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge25 { 0%, 40.0459% { opacity:0 } 40.5046%, 100% { opacity:1 } }
+    @keyframes path25 { 0%, 40.0459% { stroke-dashoffset:1; marker-end:none } 41.3394% { marker-end:none } 41.3408% { marker-end:var(--arrow) } 41.422%, 100% { stroke-dashoffset:0; marker-end:var(--arrow) } }
+    @keyframes label25 { 0%, 40.7064% { opacity:0 } 41.3257%, 100% { opacity:1 } }
+    @keyframes card26 { 0%, 42.2936% { opacity:0; translate:0 16px } 44.2202%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge26 { 0%, 41.2385% { opacity:0 } 41.6972%, 100% { opacity:1 } }
+    @keyframes label26 { 0%, 41.8991% { opacity:0 } 42.5183%, 100% { opacity:1 } }
+    @keyframes card27 { 0%, 43.4862% { opacity:0; translate:0 16px } 45.4128%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge27 { 0%, 42.4312% { opacity:0 } 42.8899%, 100% { opacity:1 } }
+    @keyframes path27 { 0%, 42.4312% { stroke-dashoffset:1; marker-end:none } 43.7248% { marker-end:none } 43.7261% { marker-end:var(--arrow) } 43.8073%, 100% { stroke-dashoffset:0; marker-end:var(--arrow) } }
+    @keyframes label27 { 0%, 43.0917% { opacity:0 } 43.711%, 100% { opacity:1 } }
+    @keyframes card28 { 0%, 44.6789% { opacity:0; translate:0 16px } 46.6055%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge28 { 0%, 43.6239% { opacity:0 } 44.0826%, 100% { opacity:1 } }
+    @keyframes label28 { 0%, 44.2844% { opacity:0 } 44.9037%, 100% { opacity:1 } }
+    @keyframes card29 { 0%, 45.8716% { opacity:0; translate:0 16px } 47.7982%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge29 { 0%, 44.8165% { opacity:0 } 45.2752%, 100% { opacity:1 } }
+    @keyframes path29 { 0%, 44.8165% { stroke-dashoffset:1; marker-end:none } 46.1101% { marker-end:none } 46.1115% { marker-end:var(--arrow) } 46.1927%, 100% { stroke-dashoffset:0; marker-end:var(--arrow) } }
+    @keyframes label29 { 0%, 45.4771% { opacity:0 } 46.0963%, 100% { opacity:1 } }
+    @keyframes card30 { 0%, 47.0642% { opacity:0; translate:0 16px } 48.9908%, 100% { opacity:1; translate:0 0 } }
+    @keyframes edge30 { 0%, 46.0092% { opacity:0 } 46.4679%, 100% { opacity:1 } }
+    @keyframes path30 { 0%, 46.0092% { stroke-dashoffset:1; marker-end:none } 47.3028% { marker-end:none } 47.3041% { marker-end:var(--arrow) } 47.3853%, 100% { stroke-dashoffset:0; marker-end:var(--arrow) } }
+    @keyframes label30 { 0%, 46.6697% { opacity:0 } 47.289%, 100% { opacity:1 } }
+  }
+  #still:target * { animation:none !important }
+  </style>
+  <defs>
+        <pattern id="loom-dots" width="48" height="48" patternUnits="userSpaceOnUse"><circle cx="26" cy="26" r="2.25" fill="#cdced5"/></pattern>
+        <marker id="loom-main" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto"><path d="M0 0L14 7L0 14Z" fill="#7051c9"/></marker><marker id="loom-branch" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto"><path d="M0 0L14 7L0 14Z" fill="#868c95"/></marker><marker id="loom-hint" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto"><path d="M0 0L14 7L0 14Z" fill="#a49781"/></marker><marker id="loom-soft" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto"><path d="M0 0L14 7L0 14Z" fill="#bdbfc2"/></marker>
+        <clipPath id="frame"><rect width="3500" height="2800" rx="54"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="3500" height="2800" fill="#fbfbfd"/>
+    <g class="camera">
+      <rect x="-2000" y="-4000" width="8000" height="11000" fill="url(#loom-dots)"/>
+      <g class="build">
+      <g style="--reveal:edge1; --label:label1; --path:path1; --arrow:url(#loom-main)" class="lc-edge main">
+      <path pathLength="1" d="M448 1660H682" fill="none" marker-end="url(#loom-main)"/>
+      <g transform="translate(565 1660)"><rect x="-25.5" y="-17" width="51" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">包含</text></g>
+    </g>
+      <g style="--reveal:edge2; --label:label2; --path:path2; --arrow:url(#loom-main)" class="lc-edge main">
+      <path pathLength="1" d="M1030 1660H1282" fill="none" marker-end="url(#loom-main)"/>
+      <g transform="translate(1156 1660)"><rect x="-73.5" y="-17" width="147" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">支持简化连接操作</text></g>
+    </g>
+      <g style="--reveal:edge3; --label:label3; --path:path3; --arrow:url(#loom-main)" class="lc-edge main">
+      <path pathLength="1" d="M1630 1660H1864" fill="none" marker-end="url(#loom-main)"/>
+      <g transform="translate(1747 1660)"><rect x="-57.5" y="-17" width="115" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">回应版本差异</text></g>
+    </g>
+      <g style="--reveal:edge4; --label:label4; --path:path4; --arrow:url(#loom-main)" class="lc-edge main">
+      <path pathLength="1" d="M2212 1660H2528" fill="none" marker-end="url(#loom-main)"/>
+      <g transform="translate(2370 1660)"><rect x="-41.5" y="-17" width="83" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">验证依据</text></g>
+    </g>
+      <g style="--reveal:edge5; --label:label5; --path:path5; --arrow:url(#loom-main)" class="lc-edge main">
+      <path pathLength="1" d="M2876 1660H3052" fill="none" marker-end="url(#loom-main)"/>
+      <g transform="translate(2964 1660)"><rect x="-57.5" y="-17" width="115" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">保留底层证据</text></g>
+    </g>
+      <g style="--reveal:edge6; --label:label6; --path:path6; --arrow:url(#loom-soft)" class="lc-edge soft">
+      <path pathLength="1" d="M320 1456V1525Q320 1545 340 1545H3000Q3020 1545 3020 1565V1609Q3020 1629 3052 1629" fill="none" marker-end="url(#loom-soft)"/>
+    </g>
+      <g style="--reveal:edge7; --label:label7; --path:path7; --arrow:url(#loom-branch)" class="lc-edge branch">
+      <path pathLength="1" d="M448 1372H682" fill="none" marker-end="url(#loom-branch)"/>
+      <g transform="translate(565 1372)"><rect x="-25.5" y="-17" width="51" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">包含</text></g>
+    </g>
+      <g style="--reveal:edge8; --label:label8; --path:path8; --arrow:url(#loom-branch)" class="lc-edge branch">
+      <path pathLength="1" d="M448 1404H630Q650 1404 650 1424V1468Q650 1488 670 1488H1230Q1250 1488 1250 1468V1392Q1250 1372 1282 1372" fill="none" marker-end="url(#loom-branch)"/>
+      <g transform="translate(880 1488)"><rect x="-25.5" y="-17" width="51" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">包含</text></g>
+    </g>
+      <g style="--reveal:edge10; --label:label10; --path:path10; --arrow:url(#loom-branch)" class="lc-edge branch">
+      <path pathLength="1" d="M2212 1372H2528" fill="none" marker-end="url(#loom-branch)"/>
+      <g transform="translate(2370 1372)"><rect x="-121.5" y="-17" width="243" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">印证连接与整理结果需分开判断</text></g>
+    </g>
+      <g style="--reveal:edge10; --label:label10; --path:path10; --arrow:url(#loom-branch)" class="lc-edge branch">
+      <path pathLength="1" d="M2528 1340H2265Q2245 1340 2245 1320V1267Q2245 1247 2225 1247H1682Q1662 1247 1662 1267V1352Q1662 1372 1630 1372" fill="none" marker-end="url(#loom-branch)"/>
+      <g transform="translate(2063 1247)"><rect x="-25.5" y="-17" width="51" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">回应</text></g>
+    </g>
+      <g style="--reveal:edge10; --label:label10; --path:path10; --arrow:url(#loom-branch)" class="lc-edge branch">
+      <path pathLength="1" d="M2212 1628H2476Q2496 1628 2496 1608V1424Q2496 1404 2528 1404" fill="none" marker-end="url(#loom-branch)"/>
+      <g transform="translate(2496 1507)"><rect x="-73.5" y="-17" width="147" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">提示回执版本差异</text></g>
+    </g>
+      <g style="--reveal:edge11; --label:label11" class="lc-edge hint">
+      <path  d="M2876 1372H3052" fill="none" marker-end="url(#loom-hint)"/>
+      <g transform="translate(2964 1372)"><rect x="-25.5" y="-17" width="51" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">延伸</text></g>
+    </g>
+      <g style="--reveal:edge12; --label:label12; --path:path12; --arrow:url(#loom-branch)" class="lc-edge branch">
+      <path pathLength="1" d="M448 1340H630Q650 1340 650 1320V1134Q650 1114 682 1114" fill="none" marker-end="url(#loom-branch)"/>
+      <g transform="translate(650 1263)"><rect x="-41.5" y="-17" width="83" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">部署结果</text></g>
+    </g>
+      <g style="--reveal:edge13; --label:label13; --path:path13; --arrow:url(#loom-branch)" class="lc-edge branch">
+      <path pathLength="1" d="M1030 1114H1282" fill="none" marker-end="url(#loom-branch)"/>
+      <g transform="translate(1156 1114)"><rect x="-57.5" y="-17" width="115" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">公网访问受阻</text></g>
+    </g>
+      <g style="--reveal:edge14; --label:label14; --path:path14; --arrow:url(#loom-branch)" class="lc-edge branch">
+      <path pathLength="1" d="M1030 1146H1230Q1250 1146 1250 1166V1209Q1250 1229 1270 1229H1812Q1832 1229 1832 1209V1134Q1832 1114 1864 1114" fill="none" marker-end="url(#loom-branch)"/>
+      <g transform="translate(1463 1229)"><rect x="-57.5" y="-17" width="115" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">遗留测试风险</text></g>
+    </g>
+      <g style="--reveal:edge15; --label:label15; --path:path15; --arrow:url(#loom-branch)" class="lc-edge branch">
+      <path pathLength="1" d="M320 1289V1001Q320 981 340 981H630Q650 981 650 961V885Q650 865 682 865" fill="none" marker-end="url(#loom-branch)"/>
+      <g transform="translate(405 981)"><rect x="-25.5" y="-17" width="51" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">包含</text></g>
+    </g>
+      <g style="--reveal:edge16; --label:label16; --path:path16; --arrow:url(#loom-branch)" class="lc-edge branch">
+      <path pathLength="1" d="M1030 1082H1230Q1250 1082 1250 1062V885Q1250 865 1282 865" fill="none" marker-end="url(#loom-branch)"/>
+      <g transform="translate(1217 1069)"><rect x="-41.5" y="-17" width="83" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">分发限制</text></g>
+    </g>
+      <g style="--reveal:edge17; --label:label17; --path:path17; --arrow:url(#loom-branch)" class="lc-edge branch">
+      <path pathLength="1" d="M1630 865H1864" fill="none" marker-end="url(#loom-branch)"/>
+      <g transform="translate(1746 865)"><rect x="-57.5" y="-17" width="115" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">限制正式分发</text></g>
+    </g>
+      <g style="--reveal:edge17; --label:label17; --path:path17; --arrow:url(#loom-soft)" class="lc-edge soft">
+      <path pathLength="1" d="M448 1628H630Q650 1628 650 1608V1518Q650 1498 670 1498H1042Q1062 1498 1062 1478V1267Q1062 1247 1082 1247H1642Q1662 1247 1662 1227V917Q1662 897 1682 897H1864" fill="none" marker-end="url(#loom-soft)"/>
+    </g>
+      <g style="--reveal:edge18; --label:label18; --path:path18; --arrow:url(#loom-branch)" class="lc-edge branch">
+      <path pathLength="1" d="M448 833H630Q650 833 650 813V769Q650 749 670 749H1812Q1832 749 1832 769V813Q1832 833 1864 833" fill="none" marker-end="url(#loom-branch)"/>
+      <g transform="translate(1156 749)"><rect x="-41.5" y="-17" width="83" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">验收依据</text></g>
+    </g>
+      <g style="--reveal:edge19; --label:label19" class="lc-edge hint">
+      <path  d="M274 782V700" fill="none" marker-end="url(#loom-hint)"/>
+      <g transform="translate(274 740)"><rect x="-25.5" y="-17" width="51" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">延伸</text></g>
+    </g>
+      <g style="--reveal:edge20; --label:label20; --path:path20; --arrow:url(#loom-branch)" class="lc-edge branch">
+      <path pathLength="1" d="M448 865H460Q480 865 480 845V742Q480 722 500 722H1230Q1250 722 1250 702V658Q1250 638 1282 638" fill="none" marker-end="url(#loom-branch)"/>
+      <g transform="translate(835 722)"><rect x="-57.5" y="-17" width="115" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">验证迁移效果</text></g>
+    </g>
+      <g style="--reveal:edge21; --label:label21; --path:path21; --arrow:url(#loom-branch)" class="lc-edge branch">
+      <path pathLength="1" d="M1282 606H1030" fill="none" marker-end="url(#loom-branch)"/>
+      <g transform="translate(1156 606)"><rect x="-25.5" y="-17" width="51" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">回应</text></g>
+    </g>
+      <g style="--reveal:edge22; --label:label22; --path:path22; --arrow:url(#loom-branch)" class="lc-edge branch">
+      <path pathLength="1" d="M448 347H630Q650 347 650 367V586Q650 606 682 606" fill="none" marker-end="url(#loom-branch)"/>
+      <g transform="translate(650 392)"><rect x="-41.5" y="-17" width="83" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">实测依据</text></g>
+    </g>
+      <g style="--reveal:edge23; --label:label23; --path:path23; --arrow:url(#loom-branch)" class="lc-edge branch">
+      <path pathLength="1" d="M448 1949H630Q650 1949 650 1929V1713Q650 1693 682 1693" fill="none" marker-end="url(#loom-branch)"/>
+      <g transform="translate(565 1949)"><rect x="-41.5" y="-17" width="83" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">隔离验证</text></g>
+    </g>
+      <g style="--reveal:edge24; --label:label24" class="lc-edge hint">
+      <path  d="M856 1744V1855" fill="none" marker-end="url(#loom-hint)"/>
+      <g transform="translate(856 1800)"><rect x="-25.5" y="-17" width="51" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">延伸</text></g>
+    </g>
+      <g style="--reveal:edge25; --label:label25; --path:path25; --arrow:url(#loom-branch)" class="lc-edge branch">
+      <path pathLength="1" d="M448 1693H460Q480 1693 480 1713V2198Q480 2218 500 2218H1282" fill="none" marker-end="url(#loom-branch)"/>
+      <g transform="translate(603 2218)"><rect x="-25.5" y="-17" width="51" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">包含</text></g>
+    </g>
+      <g style="--reveal:edge26; --label:label26" class="lc-edge hint">
+      <path  d="M1630 2218H1864" fill="none" marker-end="url(#loom-hint)"/>
+      <g transform="translate(1747 2218)"><rect x="-25.5" y="-17" width="51" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">延伸</text></g>
+    </g>
+      <g style="--reveal:edge27; --label:label27; --path:path27; --arrow:url(#loom-soft)" class="lc-edge soft">
+      <path pathLength="1" d="M1030 1693H1230Q1250 1693 1250 1713V1929Q1250 1949 1270 1949H1864" fill="none" marker-end="url(#loom-soft)"/>
+    </g>
+      <g style="--reveal:edge27; --label:label27; --path:path27; --arrow:url(#loom-branch)" class="lc-edge branch">
+      <path pathLength="1" d="M2212 1917H2476Q2496 1917 2496 1897V1713Q2496 1693 2528 1693" fill="none" marker-end="url(#loom-branch)"/>
+      <g transform="translate(2496 1794)"><rect x="-57.5" y="-17" width="115" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">检测实现差异</text></g>
+    </g>
+      <g style="--reveal:edge28; --label:label28" class="lc-edge hint">
+      <path  d="M2212 1949H2528" fill="none" marker-end="url(#loom-hint)"/>
+      <g transform="translate(2370 1949)"><rect x="-25.5" y="-17" width="51" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">延伸</text></g>
+    </g>
+      <g style="--reveal:edge29; --label:label29; --path:path29; --arrow:url(#loom-branch)" class="lc-edge branch">
+      <path pathLength="1" d="M1030 1693H1042Q1062 1693 1062 1713V2341Q1062 2361 1082 2361H1812Q1832 2361 1832 2381V2425Q1832 2445 1864 2445" fill="none" marker-end="url(#loom-branch)"/>
+      <g transform="translate(1116 2361)"><rect x="-41.5" y="-17" width="83" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">已整合至</text></g>
+    </g>
+      <g style="--reveal:edge30; --label:label30; --path:path30; --arrow:url(#loom-branch)" class="lc-edge branch">
+      <path pathLength="1" d="M1630 2477H1864" fill="none" marker-end="url(#loom-branch)"/>
+      <g transform="translate(1747 2477)"><rect x="-57.5" y="-17" width="115" height="34" rx="10" fill="#f6f7f8"/>
+        <text y="6" text-anchor="middle" font-size="16" fill="#444b55">限制线上更新</text></g>
+    </g>
+      <g style="--reveal:card1" class="lc-card main" transform="translate(682 1577)">
+      <rect x="-2" y="6" width="352" height="169" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="167" rx="18"/>
+      <text x="23" y="45" class="lc-type">实现记录</text>
+      <rect x="254.6" y="23" width="70.4" height="30" rx="7" class="lc-tag"/>
+      <text x="289.8" y="44" text-anchor="middle" class="lc-badge">主线 2</text>
+      <text x="23" y="86" class="lc-body">插件自动维护支持退出应用</text><text x="23" y="118" class="lc-body">后继续升级</text>
+    </g>
+      <g style="--reveal:card2" class="lc-card main" transform="translate(1282 1577)">
+      <rect x="-2" y="6" width="352" height="169" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="167" rx="18"/>
+      <text x="23" y="45" class="lc-type">实现记录</text>
+      <rect x="254.6" y="23" width="70.4" height="30" rx="7" class="lc-tag"/>
+      <text x="289.8" y="44" text-anchor="middle" class="lc-badge">主线 3</text>
+      <text x="23" y="86" class="lc-body">常规连接面板改用四种状态，</text><text x="23" y="118" class="lc-body">隐藏日常更新操作</text>
+    </g>
+      <g style="--reveal:card3" class="lc-card main" transform="translate(1864 1577)">
+      <rect x="-2" y="6" width="352" height="169" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="167" rx="18"/>
+      <text x="23" y="45" class="lc-type">验证记录</text>
+      <rect x="254.6" y="23" width="70.4" height="30" rx="7" class="lc-tag"/>
+      <text x="289.8" y="44" text-anchor="middle" class="lc-badge">主线 4</text>
+      <text x="23" y="86" class="lc-body">48 项整理测试通过，实时采</text><text x="23" y="118" class="lc-body">集仍有验证缺口</text>
+    </g>
+      <g style="--reveal:card4" class="lc-card main" transform="translate(2528 1577)">
+      <rect x="-2" y="6" width="352" height="169" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="167" rx="18"/>
+      <text x="23" y="45" class="lc-type">实现依据</text>
+      <rect x="254.6" y="23" width="70.4" height="30" rx="7" class="lc-tag"/>
+      <text x="289.8" y="44" text-anchor="middle" class="lc-badge">主线 5</text>
+      <text x="23" y="86" class="lc-body">对话整理与价值判断已复用</text><text x="23" y="118" class="lc-body">Web 核心算法</text>
+    </g>
+      <g style="--reveal:card5" class="lc-card main" transform="translate(3052 1577)">
+      <rect x="-2" y="6" width="352" height="169" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="167" rx="18"/>
+      <text x="23" y="45" class="lc-type">体验决定</text>
+      <rect x="166" y="23" width="159" height="30" rx="7" class="lc-tag"/>
+      <text x="245.5" y="44" text-anchor="middle" class="lc-badge">主线 6 · 当前落点</text>
+      <text x="23" y="86" class="lc-body">App 卡片详情与网页一致，</text><text x="23" y="118" class="lc-body">仅展示主要信息</text>
+    </g>
+      <g style="--reveal:card6" class="lc-card branch" transform="translate(100 1289)">
+      <rect x="-2" y="6" width="352" height="169" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="167" rx="18"/>
+      <text x="23" y="45" class="lc-type">发布决定</text>
+      <rect x="214.39999999999998" y="23" width="110.60000000000001" height="30" rx="7" class="lc-tag"/>
+      <text x="269.7" y="44" text-anchor="middle" class="lc-badge">起点 · 分支</text>
+      <text x="23" y="86" class="lc-body">完成四项体验优化后部署到</text><text x="23" y="118" class="lc-body">NAS</text>
+    </g>
+      <g style="--reveal:card7" class="lc-card branch" transform="translate(682 1289)">
+      <rect x="-2" y="6" width="352" height="169" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="167" rx="18"/>
+      <text x="23" y="45" class="lc-type">体验决定</text>
+      <rect x="182.39999999999998" y="23" width="142.60000000000002" height="30" rx="7" class="lc-tag"/>
+      <text x="253.7" y="44" text-anchor="middle" class="lc-badge">分支 · 当前落点</text>
+      <text x="23" y="86" class="lc-body">选中画布卡片时淡化无关卡</text><text x="23" y="118" class="lc-body">片和连线</text>
+    </g>
+      <g style="--reveal:card8" class="lc-card branch" transform="translate(1282 1289)">
+      <rect x="-2" y="6" width="352" height="169" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="167" rx="18"/>
+      <text x="23" y="45" class="lc-type">体验决定</text>
+      <rect x="271" y="23" width="54" height="30" rx="7" class="lc-tag"/>
+      <text x="298" y="44" text-anchor="middle" class="lc-badge">分支</text>
+      <text x="23" y="86" class="lc-body">根据 Codex 实际授权状态更</text><text x="23" y="118" class="lc-body">新连接提示</text>
+    </g>
+      <g style="--reveal:card9" class="lc-card branch" transform="translate(1864 1278)">
+      <rect x="-2" y="6" width="352" height="190" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="188" rx="18"/>
+      <text x="23" y="45" class="lc-type">问题记录</text>
+      <rect x="214.39999999999998" y="23" width="110.60000000000001" height="30" rx="7" class="lc-tag"/>
+      <text x="269.7" y="44" text-anchor="middle" class="lc-badge">起点 · 分支</text>
+      <text x="23" y="86" class="lc-body">Codex 钩子已获授权，仍曾</text><text x="23" y="118" class="lc-body">出现 CODEX_EXEC 整理失</text><text x="23" y="150" class="lc-body">败</text>
+    </g>
+      <g style="--reveal:card10" class="lc-card branch" transform="translate(2528 1289)">
+      <rect x="-2" y="6" width="352" height="169" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="167" rx="18"/>
+      <text x="23" y="45" class="lc-type">实现记录</text>
+      <rect x="182.39999999999998" y="23" width="142.60000000000002" height="30" rx="7" class="lc-tag"/>
+      <text x="253.7" y="44" text-anchor="middle" class="lc-badge">分支 · 当前落点</text>
+      <text x="23" y="86" class="lc-body">区分钩子授权后的「已连接」</text><text x="23" y="118" class="lc-body">与回执后的「已验证」</text>
+    </g>
+      <g style="--reveal:card11" class="lc-card idea" transform="translate(3052 1289)">
+      <rect x="-2" y="6" width="352" height="169" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="167" rx="18"/>
+      <text x="23" y="45" class="lc-type">灵感</text>
+      <rect x="271" y="23" width="54" height="30" rx="7" class="lc-tag"/>
+      <text x="298" y="44" text-anchor="middle" class="lc-badge">辅助</text>
+      <text x="23" y="86" class="lc-body">用单个钩子撤权检验连接状</text><text x="23" y="118" class="lc-body">态能否及时回退</text>
+    </g>
+      <g style="--reveal:card12" class="lc-card branch" transform="translate(682 1030)">
+      <rect x="-2" y="6" width="352" height="169" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="167" rx="18"/>
+      <text x="23" y="45" class="lc-type">部署记录</text>
+      <rect x="271" y="23" width="54" height="30" rx="7" class="lc-tag"/>
+      <text x="298" y="44" text-anchor="middle" class="lc-badge">分支</text>
+      <text x="23" y="86" class="lc-body">0.1.4 已部署至 NAS，本机</text><text x="23" y="118" class="lc-body">App 已更新</text>
+    </g>
+      <g style="--reveal:card13" class="lc-card branch" transform="translate(1282 1030)">
+      <rect x="-2" y="6" width="352" height="169" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="167" rx="18"/>
+      <text x="23" y="45" class="lc-type">发布阻碍</text>
+      <rect x="182.39999999999998" y="23" width="142.60000000000002" height="30" rx="7" class="lc-tag"/>
+      <text x="253.7" y="44" text-anchor="middle" class="lc-badge">分支 · 当前落点</text>
+      <text x="23" y="86" class="lc-body">公网访问仍受备案拦截与</text><text x="23" y="118" class="lc-body">HTTPS 连接重置影响</text>
+    </g>
+      <g style="--reveal:card14" class="lc-card branch" transform="translate(1864 1030)">
+      <rect x="-2" y="6" width="352" height="169" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="167" rx="18"/>
+      <text x="23" y="45" class="lc-type">测试风险</text>
+      <rect x="182.39999999999998" y="23" width="142.60000000000002" height="30" rx="7" class="lc-tag"/>
+      <text x="253.7" y="44" text-anchor="middle" class="lc-badge">分支 · 当前落点</text>
+      <text x="23" y="86" class="lc-body">原生点击测试曾间歇失败，</text><text x="23" y="118" class="lc-body">原因待查</text>
+    </g>
+      <g style="--reveal:card15" class="lc-card branch" transform="translate(682 782)">
+      <rect x="-2" y="6" width="352" height="169" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="167" rx="18"/>
+      <text x="23" y="45" class="lc-type">体验决定</text>
+      <rect x="182.39999999999998" y="23" width="142.60000000000002" height="30" rx="7" class="lc-tag"/>
+      <text x="253.7" y="44" text-anchor="middle" class="lc-badge">分支 · 当前落点</text>
+      <text x="23" y="86" class="lc-body">删除 Docs 中指定的安装与接</text><text x="23" y="118" class="lc-body">入说明</text>
+    </g>
+      <g style="--reveal:card16" class="lc-card branch" transform="translate(1282 782)">
+      <rect x="-2" y="6" width="352" height="169" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="167" rx="18"/>
+      <text x="23" y="45" class="lc-type">分发限制</text>
+      <rect x="271" y="23" width="54" height="30" rx="7" class="lc-tag"/>
+      <text x="298" y="44" text-anchor="middle" class="lc-badge">分支</text>
+      <text x="23" y="86" class="lc-body">安装包仍采用临时签名，尚</text><text x="23" y="118" class="lc-body">未公证</text>
+    </g>
+      <g style="--reveal:card17" class="lc-card branch" transform="translate(1864 782)">
+      <rect x="-2" y="6" width="352" height="169" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="167" rx="18"/>
+      <text x="23" y="45" class="lc-type">发布记录</text>
+      <rect x="182.39999999999998" y="23" width="142.60000000000002" height="30" rx="7" class="lc-tag"/>
+      <text x="253.7" y="44" text-anchor="middle" class="lc-badge">分支 · 当前落点</text>
+      <text x="23" y="86" class="lc-body">0.1.5 已在本机启动，尚未重</text><text x="23" y="118" class="lc-body">新部署 NAS</text>
+    </g>
+      <g style="--reveal:card18" class="lc-card branch" transform="translate(100 782)">
+      <rect x="-2" y="6" width="352" height="169" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="167" rx="18"/>
+      <text x="23" y="45" class="lc-type">验证记录</text>
+      <rect x="214.39999999999998" y="23" width="110.60000000000001" height="30" rx="7" class="lc-tag"/>
+      <text x="269.7" y="44" text-anchor="middle" class="lc-badge">起点 · 分支</text>
+      <text x="23" y="86" class="lc-body">150 张图谱完成 Web 与</text><text x="23" y="118" class="lc-body">Swift 排布一致性验证</text>
+    </g>
+      <g style="--reveal:card19" class="lc-card idea" transform="translate(100 512)">
+      <rect x="-2" y="6" width="352" height="190" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="188" rx="18"/>
+      <text x="23" y="45" class="lc-type">灵感</text>
+      <rect x="271" y="23" width="54" height="30" rx="7" class="lc-tag"/>
+      <text x="298" y="44" text-anchor="middle" class="lc-badge">辅助</text>
+      <text x="23" y="86" class="lc-body">固定知识图后打乱输入顺序，</text><text x="23" y="118" class="lc-body">检验主线是否受数组顺序影</text><text x="23" y="150" class="lc-body">响</text>
+    </g>
+      <g style="--reveal:card20" class="lc-card branch" transform="translate(1282 523)">
+      <rect x="-2" y="6" width="352" height="169" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="167" rx="18"/>
+      <text x="23" y="45" class="lc-type">实现记录</text>
+      <rect x="182.39999999999998" y="23" width="142.60000000000002" height="30" rx="7" class="lc-tag"/>
+      <text x="253.7" y="44" text-anchor="middle" class="lc-badge">分支 · 当前落点</text>
+      <text x="23" y="86" class="lc-body">0.1.5 已将 Web 阅读排布算</text><text x="23" y="118" class="lc-body">法移植至 Swift</text>
+    </g>
+      <g style="--reveal:card21" class="lc-card branch" transform="translate(682 523)">
+      <rect x="-2" y="6" width="352" height="169" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="167" rx="18"/>
+      <text x="23" y="45" class="lc-type">问题</text>
+      <rect x="271" y="23" width="54" height="30" rx="7" class="lc-tag"/>
+      <text x="298" y="44" text-anchor="middle" class="lc-badge">分支</text>
+      <text x="23" y="86" class="lc-body">Swift 画布仅实现了简化版阅</text><text x="23" y="118" class="lc-body">读排布</text>
+    </g>
+      <g style="--reveal:card22" class="lc-card branch" transform="translate(100 264)">
+      <rect x="-2" y="6" width="352" height="169" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="167" rx="18"/>
+      <text x="23" y="45" class="lc-type">对照观察</text>
+      <rect x="214.39999999999998" y="23" width="110.60000000000001" height="30" rx="7" class="lc-tag"/>
+      <text x="269.7" y="44" text-anchor="middle" class="lc-badge">起点 · 分支</text>
+      <text x="23" y="86" class="lc-body">同图对照出现问题与方案倒</text><text x="23" y="118" class="lc-body">序、灵感误作最终落点</text>
+    </g>
+      <g style="--reveal:card23" class="lc-card branch" transform="translate(100 1855)">
+      <rect x="-2" y="6" width="352" height="190" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="188" rx="18"/>
+      <text x="23" y="45" class="lc-type">验证记录</text>
+      <rect x="214.39999999999998" y="23" width="110.60000000000001" height="30" rx="7" class="lc-tag"/>
+      <text x="269.7" y="44" text-anchor="middle" class="lc-badge">起点 · 分支</text>
+      <text x="23" y="86" class="lc-body">四个 Harness 隔离验证通过，</text><text x="23" y="118" class="lc-body">覆盖 DeepSeek 两种安装来</text><text x="23" y="150" class="lc-body">源</text>
+    </g>
+      <g style="--reveal:card24" class="lc-card idea" transform="translate(682 1855)">
+      <rect x="-2" y="6" width="352" height="190" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="188" rx="18"/>
+      <text x="23" y="45" class="lc-type">灵感</text>
+      <rect x="271" y="23" width="54" height="30" rx="7" class="lc-tag"/>
+      <text x="298" y="44" text-anchor="middle" class="lc-badge">辅助</text>
+      <text x="23" y="86" class="lc-body">在插件切换中途退出应用并</text><text x="23" y="118" class="lc-body">重启后台服务，检验升级能</text><text x="23" y="150" class="lc-body">否安全恢复</text>
+    </g>
+      <g style="--reveal:card25" class="lc-card branch" transform="translate(1282 2135)">
+      <rect x="-2" y="6" width="352" height="169" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="167" rx="18"/>
+      <text x="23" y="45" class="lc-type">实现记录</text>
+      <rect x="271" y="23" width="54" height="30" rx="7" class="lc-tag"/>
+      <text x="298" y="44" text-anchor="middle" class="lc-badge">分支</text>
+      <text x="23" y="86" class="lc-body">四个 Harness 共享可独立更</text><text x="23" y="118" class="lc-body">新的本地整理核心</text>
+    </g>
+      <g style="--reveal:card26" class="lc-card idea" transform="translate(1864 2124)">
+      <rect x="-2" y="6" width="352" height="190" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="188" rx="18"/>
+      <text x="23" y="45" class="lc-type">灵感</text>
+      <rect x="271" y="23" width="54" height="30" rx="7" class="lc-tag"/>
+      <text x="298" y="44" text-anchor="middle" class="lc-badge">辅助</text>
+      <text x="23" y="86" class="lc-body">只更新共享核心，验证四个</text><text x="23" y="118" class="lc-body">旧插件在应用退出后能否使</text><text x="23" y="150" class="lc-body">用新规则</text>
+    </g>
+      <g style="--reveal:card27" class="lc-card branch" transform="translate(1864 1866)">
+      <rect x="-2" y="6" width="352" height="169" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="167" rx="18"/>
+      <text x="23" y="45" class="lc-type">实现记录</text>
+      <rect x="271" y="23" width="54" height="30" rx="7" class="lc-tag"/>
+      <text x="298" y="44" text-anchor="middle" class="lc-badge">分支</text>
+      <text x="23" y="86" class="lc-body">新增插件版本与整理代码差</text><text x="23" y="118" class="lc-body">异检测</text>
+    </g>
+      <g style="--reveal:card28" class="lc-card idea" transform="translate(2528 1855)">
+      <rect x="-2" y="6" width="352" height="190" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="188" rx="18"/>
+      <text x="23" y="45" class="lc-type">灵感</text>
+      <rect x="271" y="23" width="54" height="30" rx="7" class="lc-tag"/>
+      <text x="298" y="44" text-anchor="middle" class="lc-badge">辅助</text>
+      <text x="23" y="86" class="lc-body">分别模拟版本号变化和整理</text><text x="23" y="118" class="lc-body">代码变化，检验更新提示能</text><text x="23" y="150" class="lc-body">否区分两者</text>
+    </g>
+      <g style="--reveal:card29" class="lc-card branch" transform="translate(1864 2394)">
+      <rect x="-2" y="6" width="352" height="169" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="167" rx="18"/>
+      <text x="23" y="45" class="lc-type">发布记录</text>
+      <rect x="182.39999999999998" y="23" width="142.60000000000002" height="30" rx="7" class="lc-tag"/>
+      <text x="253.7" y="44" text-anchor="middle" class="lc-badge">分支 · 当前落点</text>
+      <text x="23" y="86" class="lc-body">0.1.7 (Build 8) 预览版完成</text><text x="23" y="118" class="lc-body">整合，尚未替换在用版本</text>
+    </g>
+      <g style="--reveal:card30" class="lc-card branch" transform="translate(1282 2394)">
+      <rect x="-2" y="6" width="352" height="169" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="167" rx="18"/>
+      <text x="23" y="45" class="lc-type">发布限制</text>
+      <rect x="214.39999999999998" y="23" width="110.60000000000001" height="30" rx="7" class="lc-tag"/>
+      <text x="269.7" y="44" text-anchor="middle" class="lc-badge">起点 · 分支</text>
+      <text x="23" y="86" class="lc-body">Sparkle 已接入，正式签名及</text><text x="23" y="118" class="lc-body">生产更新源仍缺失</text>
+    </g>
+      </g>
+      <g class="lc-card main" transform="translate(100 1577)">
+      <rect x="-2" y="6" width="352" height="169" fill="#252b3e" opacity=".045" rx="19"/>
+      <rect class="lc-paper" width="348" height="167" rx="18"/>
+      <text x="23" y="45" class="lc-type">发布记录</text>
+      <rect x="198" y="23" width="127.00000000000001" height="30" rx="7" class="lc-tag"/>
+      <text x="261.5" y="44" text-anchor="middle" class="lc-badge">起点 · 主线 1</text>
+      <text x="23" y="86" class="lc-body">0.1.6 已在本机启动，尚未部</text><text x="23" y="118" class="lc-body">署到 NAS</text>
+    </g>
+    </g>
+  </g>
+  <rect x="2" y="2" width="3496" height="2796" rx="54" fill="none" stroke="#282441" stroke-opacity=".07" stroke-width="4"/>
+</svg>
