@@ -42,8 +42,8 @@ if (process.env.IDEALOOM_VIEWER_DIR) {
     if (!/^[a-z0-9-]+\.(js|css|html|svg)$/.test(file)) continue;
     const contents = await readFile(join(dir, file));
     if (createHash('sha256').update(contents).digest('hex') !== digest) throw Error('Invalid viewer asset: ' + file);
-    kit['web/' + file] = contents.toString('utf8').replaceAll('./IdeaLoom-macOS-preview.zip',
-      'https://molmind.cn/ideaLoom/IdeaLoom-macOS-preview.zip');
+    kit['web/' + file] = contents.toString('utf8').replaceAll('./IdeaLoom-macOS-preview.dmg',
+      'https://molmind.cn/ideaLoom/IdeaLoom-macOS-preview.dmg');
   }
   if (!kit['web/viewer.js'] || !kit['web/index.html'].includes('./viewer.js')) throw Error('Expected the local viewer build');
 }

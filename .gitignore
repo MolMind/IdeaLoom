@@ -12,6 +12,8 @@ node_modules/
 *.db
 *.log
 *.zip
+*.dmg
+*.dmg.sha256
 *.tgz
 *.tar.gz
 *.app/

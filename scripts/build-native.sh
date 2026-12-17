@@ -82,8 +82,6 @@ for bundle in "$helper" "$app"; do
   fi
 done
 codesign --verify --deep --strict "$app"
-ditto -c -k --keepParent "$app" "$stage/IdeaLoom-macOS-preview.zip"
 rm -rf "$dest/IdeaLoom.app"
 mv "$app" "$dest/"
-mv "$stage/IdeaLoom-macOS-preview.zip" "$dest/"
 echo "$dest/IdeaLoom.app"

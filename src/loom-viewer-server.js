@@ -13,7 +13,7 @@ import { pathToFileURL } from 'node:url';
 import { snapshotFile, snapshotLimit, validateSnapshot } from '../public/snapshot.js';
 
 const types = { html: 'text/html', js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', txt: 'text/plain', json: 'application/json' };
-const releaseDownloads = new Set(['IdeaLoom-macOS-preview.zip', 'idealoom-connect-mac.zip', 'idealoom-deepseek-plugin.tgz', 'idealoom-codex-plugin.tar.gz', 'idealoom-claude-code.tgz', 'idealoom-grok-build.tgz']);
+const releaseDownloads = new Set(['IdeaLoom-macOS-preview.dmg', 'idealoom-connect-mac.zip', 'idealoom-deepseek-plugin.tgz', 'idealoom-codex-plugin.tar.gz', 'idealoom-claude-code.tgz', 'idealoom-grok-build.tgz']);
 const setupHosts = new Set(['codex', 'claude-code', 'deepseek-harness', 'grok-build']);
 const execFileAsync = promisify(execFile);
 export const viewerProtocol = 10;
@@ -856,6 +856,10 @@ export function startViewer({ port, directory, web, host = '127.0.0.1', publicOr
       const file = pathname === '/' ? 'index.html'
         : pathname === '/docs' || pathname === '/docs/' ? 'docs.html'
           : pathname.startsWith('/docs/') ? pathname.slice('/docs/'.length) : pathname.slice(1);
+      // Older clients and saved direct links still use the original preview URL.
+      if (file === 'IdeaLoom-macOS-preview.zip') {
+        return response.writeHead(308, { Location: basePath + '/IdeaLoom-macOS-preview.dmg' }).end();
+      }
       const binary = releaseDownloads.has(file);
       if (!binary && file !== 'SHA256SUMS'
         && !/^(?:en\/)?[a-z0-9-]+\.(html|m?js|css|svg|txt|json)$/.test(file)) {
@@ -873,9 +877,10 @@ export function startViewer({ port, directory, web, host = '127.0.0.1', publicOr
           .replace(/\bhref=(["'])#([^"']*)\1/gi, (_, quote, fragment) =>
             `href=${quote}${basePath}/docs#${fragment}${quote}`);
       }
-      const type = file.endsWith('.zip') ? 'application/zip' : binary ? 'application/gzip' : file === 'SHA256SUMS' ? 'text/plain' : types[file.split('.').at(-1)];
+      const type = file.endsWith('.dmg') ? 'application/x-apple-diskimage'
+        : file.endsWith('.zip') ? 'application/zip' : binary ? 'application/gzip' : file === 'SHA256SUMS' ? 'text/plain' : types[file.split('.').at(-1)];
       response.writeHead(200, { 'Content-Type': binary ? type : `${type}; charset=utf-8`, 'Cache-Control': 'no-cache',
-        'X-Content-Type-Options': 'nosniff', ...(binary && { 'Content-Disposition': `attachment; filename="${file}"` }) });
+        'X-Content-Type-Options': 'nosniff', ...(binary && { 'Content-Length': body.length, 'Content-Disposition': `attachment; filename="${file}"` }) });
       response.end(request.method === 'HEAD' ? undefined : body);
     } catch (error) {
       if (settings) {

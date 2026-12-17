@@ -10,6 +10,7 @@
     "build": "node scripts/build-adapters.js",
     "build:connect": "npm run build && node connect/build.mjs",
     "build:native": "bash scripts/build-native.sh",
+    "build:dmg": "bash scripts/build-dmg.sh",
     "test:native": "npm run build:native && node scripts/test-native.mjs",
     "test": "node --test --test-concurrency=2 test/*.test.js integrations/dsh-native/planner.test.js"
   },

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="450" viewBox="-15 -4 500 150">
+  <title>IdeaLoom</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#292447" stroke-width="11">
+    <path transform="translate(0 0)" d="M0 34 C -9 21 39 11 82 11 Q 98 11 93 16 M58 13 C 52 23 16 88 15 102 M-4 106 C 4 101 35 98 55 101"/>
+    <path transform="translate(63 1)" d="M40 70 C 41 54 27 55 15 66 C 3 77 -5 103 5 103 C 17 103 44 69 68 19 C 74 6 68 3 56 23 C 42 47 22 104 33 104 Q 40 104 56 84"/>
+    <path transform="translate(111 -1)" d="M3 83 C 30 78 39 59 29 58 C 20 56 0 76 2 93 C 4 112 28 103 49 81"/>
+    <path transform="translate(153 1)" d="M40 68 C 38 53 24 56 12 70 C -3 88 -4 105 7 103 C 16 101 30 84 44 62 M44 62 C 37 76 25 101 34 102 C 42 103 50 92 57 83"/>
+    <path transform="translate(215 -2)" d="M3 70 C 1 92 46 64 70 29 C 92 -4 58 -4 38 42 C 20 83 12 105 -2 105 C -13 105 0 91 23 96 C 49 102 61 112 79 98"/>
+    <path transform="translate(286 1)" d="M37 64 C 33 55 20 58 11 71 C -8 97 5 115 24 97 C 40 82 46 50 30 59 C 18 66 32 85 56 73"/>
+    <path transform="translate(332 0)" d="M37 64 C 33 55 20 58 11 71 C -8 97 5 115 24 97 C 40 82 46 50 30 59 C 18 66 32 85 56 73"/>
+    <path transform="translate(378 -1)" d="M5 76 Q 20 52 19 62 Q 18 70 3 103 C 32 57 50 47 40 72 L 27 102 C 43 78 65 53 68 61 C 72 70 45 106 65 104 C 80 104 100 86 112 77"/>
+    <path d="M56 128 Q188 108 457 122" stroke="#7158dc" stroke-width="8"/>
+    <path d="M174 135 Q287 118 424 121" stroke="#7158dc" stroke-width="4"/>
+  </g>
+</svg>
