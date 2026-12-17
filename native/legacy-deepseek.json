@@ -1,0 +1,16 @@
+{
+  "fa9d25e0b00087f239c7c69c99f618d175769e12f72c25f89d59dba33c855b83": {
+    "index.js": "532bcc09e6eba69d622c63e409d23002ac16ab6c6f1e68b0a0d8a2c563a06273",
+    "planner.js": "cf2e2e587fd03f490358e44cbbf58ad286da7e3984e4e7540af70109800b7c3d",
+    "runtime-options.js": "8b52edbba6943a44dc57f87d647939ed3dc2f881f64c7c97b08cd9d765365244",
+    "snapshot.js": "7362e0306c66b9d21164102182984f9d95889b9270db1b00a7c363a5e7a562b6",
+    "distribution.json": "5150d491aa65dc9b5fd4eaf33163ee25b24586d05d84e72d84b71c08cbac2493",
+    "locale/en.json": "a7403f8cfdea26ee7a0a1bcba60294e9c28add8ddcb34811b64df90ae3db38f1",
+    "package.json": "ef52dd4a1da3b61b316c2e141f6a32ea0a387f40673c16803226b5b288b1a2b2",
+    "locale/zh.json": "08b173755b7ffd7404a17233bbf1899fe938fea4d32a027b3b75554cbed71e26",
+    "README.md": "a229601cebbe3b7c1a79b961ba6ca3dcf8b152895648d2f19c16950a08ab1075",
+    "runtime/harness-connect.mjs": "7d894cb051243e4008fe4749dc1c5a3fe0541438bf87fbbe3cdcfff47fdbb69c",
+    "icon.svg": "6eeaddf2aabd353650a5adb64f1e41d3387b838a8250d1a74c05812aef295b95",
+    "cordis.patch.yml": "a15a03489b6619d133cf45f84aa3e07f2240a5430e735af4da0e19f49bf4121d"
+  }
+}

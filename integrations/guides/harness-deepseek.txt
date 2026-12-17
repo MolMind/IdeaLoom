@@ -1,0 +1,100 @@
+IdeaLoom · DeepSeek Harness 专用接入指南（供 Agent 复用现有插件）
+
+macOS 接入目标为本机 IdeaLoom App。核对 Harness 与 App 使用同一用户，默认主题目录为 ~/IdeaLoom，私有状态在 ~/.idealoom。目录不一致时先说明差异，不擅自迁移。接入命令设置 IDEALOOM_NO_OPEN=1。App 直接读取本机快照，无需打开或返回 viewerUrl。分别验证新会话的自动整理回执和 App 中的主题，不用配置结果或网站状态代替真实验证。
+
+适用入口与宿主识别
+- 宿主：DeepSeek Harness，常见别名 DSH、DeepSeek Harness Desktop。先确认用户指的是此宿主及其实际版本/profile，不能因模型名称含 DeepSeek 就套用本指南。
+- 已落地的可复用插件包：@local/idealoom-dsh-native@1.0.11。bundle manifest 的 dsh.bundle.patch 指向 cordis.patch.yml，插件行 id 为 idealoom-dsh-native，连接 Harness 标识固定为 deepseek-harness。
+- 本次分发版 1.0.11 增加默认开启的三层灵感建议，沿用双宿主通用留存规则、会话暂候和跨轮证据。1.0.3 增加的原生辅助请求 Token 用量采集继续生效；1.0.2 的可迁移运行时/私有目录修复保留。要启用本次统计，须经原生授权更新完整发行包及其 connector 并按宿主要求重载，不能只换网页或复用未支持 usage 命令的旧 connector。已有兼容安装可先用于原有归档；不要把下述旧 active 证据当作新发行版已安装。
+- 默认复用此插件，不现场重做插件、假设通用 Hook、用 Codex 步骤或手工 publish 代替原生接入。用户要求“接入”不自动等于授权安装全权限原生代码；先确认已有安装，缺授权先说明并等待明确同意。
+- 若目标不是这个宿主，回到通用入口选择匹配指南；没有已验证适配器时明确缺口，不扩大权限去绕过宿主或组织策略。
+
+版本与可复核依据
+- 1.0.11 manifest 的 engines.dsh 为 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.2，仅匹配三个精确版本。已在 0.3.0-rc.1 和 0.3.0-rc.2 Desktop 自带源码核对插件清单、session 事件、agents.create、工具限制和安装管理器，0.3.0-rc.2 已实测插件页安装和启用，仍需实机新会话验证。engines.node 为 >=24；不是所有旧版/新版兼容的声明。宿主升级后须对照其安装源码复核，不擅自放宽 engines、不自动加兼容豁免。
+- 本指南核对的安装：@deepseek-ai/dsh 0.2.2-rc.5（Desktop app.asar）；其实际 Electron 44.7.0 / Node 24.21.0。已按 dsh-doc 查证当前安装，而非依赖网络旧文档。
+- 已查安装源码：@deepseek-ai/dsh/src/args.ts、src/plugin.ts 确认 CLI 和 profile 边界；@deepseek-ai/dsh-plugin-manager/README.md 确认本地目录/tarball、应用状态与权限；@deepseek-ai/dsh-session/src/types.ts 确认 turn/start、turn/end、user/message、assistant/message；@deepseek-ai/dsh-agent/src/index.ts 确认 agents.create；@deepseek-ai/dsh-tools/src/index.ts 确认 scope 工具限制。
+- 项目现有 integrations/dsh-native/index.js 确实以 session/event 监听真实完成轮次，并在回调链中提取、发布及读回；planner.js 提供去重、引文与修订约束。这是已有实现证据，不是所有版本实机成功证据。
+- 本次只读 plugin_manager list_plugins 的现有挂载证据：entryId=include:idealoom-dsh-native，moduleName=@local/idealoom-dsh-native，enabled=true，fiberPhase=active，patchId=idealoom-dsh-native。该清单证明核查时此 profile 已启用并挂载既有插件；不是新发行包已替换运行代码或本次真实事件/模型/页面已验收的证明，部署到其他机器须重新检查。
+- 用户报告“已经接入并以插件落地”应保留该范围；本机清单 active 只能证明当前挂载情况。源码、单元测试、已安装或旧 connected 都不能无条件扩写成所有版本/平台/模型、跨目录或真实新会话已验证。
+- 子进程使用宿主自身 process.execPath；Electron 设置 ELECTRON_RUN_AS_NODE=1 并传给后代，不再依赖 /opt/homebrew/bin/node。取消依赖 POSIX 进程组，目前按 macOS/Linux 设计；Windows 和其他宿主版本不在已建立验证范围。
+
+先查现有安装，避免重复入口
+1. 加载宿主提供的 dsh-doc skill，按其 locate/plugin-development/host-plugin 指南，从实际安装及必要只读状态确认规范。不要为获得检查工具改 preset 或 profile。
+2. 按当前工具权限只读列出 plugins/bundles，寻找精确包名 @local/idealoom-dsh-native 和插件行 idealoom-dsh-native。区分 saved enabled、active、failed、overridden、restart-required；不要只看日志或进程猜测生效。
+3. 已存在可用插件时优先使用，记录版本/目录/状态与验证边界。不要无声覆盖运行中的包、重复安装同一触发器或创建第二个适配器。
+4. 仅允许读取本项目、已授权包和必要运行状态；不扫描历史会话或个人目录全文来补“验证证据”。
+
+下载包与完整性
+- 使用与本指南同一用户确认的可信发布基址提供的 idealoom-deepseek-plugin.tgz 和 SHA256SUMS（源码构建产物为 dist/idealoom-deepseek-plugin.tgz）。不要猜测 npm registry 上同名包已经发布。
+- 下载到项目内专用临时目录，保留来源 URL。先检查 SHA256SUMS 中 idealoom-deepseek-plugin.tgz 对应条目，再对本地 tgz 实际计算 SHA-256 比对；例如 macOS 可用 shasum -a 256，Linux 可用 sha256sum。摘要缺失或不匹配必须停止，不为继续安装改写校验结果。
+- 发布校验摘要用于发现损坏或错版；同一来源的摘要本身不是独立数字签名，也不能替代用户对原生代码的信任授权。
+- 安装前只读列出/解压到独立目录检查 package/package.json：name 必须为 @local/idealoom-dsh-native，version 为当前发行版，engines.dsh 与宿主匹配，dsh.bundle.patch 存在。包应含 distribution.json 列明的所有 requiredFiles；保留原包/摘要便于复核。
+- 包内必须自带 index.js、planner.js、snapshot.js、runtime-options.js、runtime/harness-connect.mjs、cordis.patch.yml、locale/en.json、locale/zh.json、README.md、icon.svg 及 manifest/分发清单；没有 postinstall、prepare、依赖安装或运行时联网下载步骤。
+
+原生安装授权与正确安装方式
+- 清楚说明：这是 Host 进程内执行、工作区 sandbox 之外的原生插件，作用于所选 profile 的全部会话；可读当前真实轮次/相关图谱，调用已选模型，写本机存储并运行 loopback 图谱服务。用户明确同意安装/启用后才操作。
+- 优先用宿主 Plugins → Add plugin，或在获得对应授权后用 plugin_manager：action=install_bundle，target 为已校验本地 tgz 的绝对路径；也支持包含上述完整 manifest 的绝对本地目录。保持原有其他配置不变，不手改 profile 的 package.json/cordis.patch.yml，不在 profile 目录自行运行 pnpm。
+- 目录安装会链接该目录，必须保留完整目录，不可安装后删除或移动。tgz 安装自包含，不依赖 IdeaLoom 源码 checkout。需要手动登记时可将已校验 tgz 解压到保留目录，使用其中 package/runtime/harness-connect.mjs，不猜测 profile/node_modules 路径。
+- 非 Desktop 且由用户管理的 CLI profile，当前安装源码的实际命令是单数 plugin：
+    dsh plugin --profile <实际profile> add /absolute/path/idealoom-deepseek-plugin.tgz
+  或：
+    dsh plugin --profile <实际profile> add /absolute/path/dsh-native
+  Desktop 自行管理配置。首次连接后，IdeaLoom 会等 Desktop 正常退出，再通过宿主自带 CLI 离线升级。可核验的本地 tgz 和旧版目录链接各自沿用原安装方式。无法核对来源或回退包时，请在宿主插件管理器中检查。
+- 看管理器返回的 application、warnings、nextStep。applied 才表示相应变更已应用；restart-required 需按要求重启，failed/overridden 等需如实说明，不能把 pnpm exit 0、saved 或 installed 当功能成功。替换/重链接 Host 代码按宿主支持的重载/重启流程处理，不把 Client HMR 当 Host 代码更新证明。
+- 本包无依赖和生命周期脚本。若出现待批准构建脚本、不同包名、版本不兼容、策略拒绝，先停止核对，不批量授权、不更改 sandbox、不添加兼容豁免来通过。
+
+配置 schema、必需条件与数据路径
+- 该插件当前不导出 Config schema；patch 的完整 config 就是 {}，没有必填配置字段。不要编造 apiKey、endpoint、projectPath、目录授权或“自动保存开关”。
+- 必需运行条件：匹配 DSH 版本、Node 24+（Desktop 可使用其内置运行时）、宿主 agents/sessions/tools 服务、普通会话已选且可用的模型，以及目标本机数据目录正常写入权限。凭据沿用宿主管理，不复制用户 API key。
+- 默认私有根目录 ~/.idealoom：含 capture.sqlite、runtime、viewer-web 和 dsh-native-status.json；默认图谱展示目录 ~/IdeaLoom。图谱全局按主题接续，不按项目目录/会话分别建图。
+- 可选环境变量而非 Config 字段：IDEALOOM_PRIVATE_DIR 更换私有根目录；IDEALOOM_DATA_DIR 更换展示目录；IDEALOOM_VIEWER_PORT 指定本机图谱端口（默认仅使用 4185）；IDEALOOM_NO_OPEN=1 不主动打开浏览器。手动登记和 DSH Host 必须使用一致环境，不然会读写不同连接。插件后台进程总会禁用主动开浏览器。
+- 私有根目录不能放进展示根目录；不通过网页授予文件读取权限。若组织禁止原生代码、模型调用或本机持久化，则明确未连接，不另开后门。
+
+登记连接（登记不是验证）
+- 获授权并确认插件生效后，用 Node 24+ 运行包内 connector 的绝对路径；不是要求用户先下载整套源码：
+    node /absolute/path/package/runtime/harness-connect.mjs attach deepseek-harness
+    node /absolute/path/package/runtime/harness-connect.mjs read deepseek-harness
+- 如果只有已查证的 Desktop Electron 可用，可用其真实可执行文件路径，并为命令设置 ELECTRON_RUN_AS_NODE=1；不要硬编码 Homebrew、其他人的用户名或应用路径。宿主启动的插件会自动处理这个运行时标志。
+- attach 启动/复用本机图谱服务，返回 viewerUrl；新连接为 automatic + configured，插件可能为 listening-unverified。这些都只是登记/等待真实事件，不是成功。旧连接可能保留 connected，更不能将其视为本次新验证。
+
+保存内容、模型调用与权限边界
+- 插件只处理激活后实际观测到 turn/start、真实 source.kind=user 输入、最终未中断答案及 reason.kind=completed 的原生 turn/end。安装进行中的轮次、子 Agent/内部整理轮次、中断失败轮次不算；没有轮询、历史回放、跨宿主通用 Hook。
+- 当前用户输入和最终助手回答各最多 16000 字符；内存队列处理后清空。先读已有主题摘要和所选完整主题，再用会话当前选择的模型，在独立原生 Agent 中做价值判断、主题接续、引文校验与整理；无价值轮次不强造卡片，其他 Harness 的主题只读。
+- 整理 Agent 禁用工具，不能借工具读文件/历史；但当前轮文本与相关图谱会发送给所选模型服务商，产生正常辅助模型费用，也进入宿主普通 session/request 日志。不能承诺“没有任何聊天数据落盘”；插件状态回执不含原文，不等于宿主模型日志不含原文。
+- 图谱只发布值得保留的结论、依据、问题和必要短引文，不把完整聊天作为图谱字段；新增/实质改动必须有本轮原话，已确认决定撤回受额外用户证据约束。识别到凭据的轮次会跳过，但秘密识别只是启发式，不是绝对防泄漏保证；归档对话中应避免凭据和无关个人信息。
+- 原生插件可写本机 SQLite/展示快照/诊断文件，启动 loopback 服务。不是隔离工具脚本，不需要额外远程 IdeaLoom 账户或复制模型凭据，不应为其扩大其他工具权限。
+
+自动整理额外 Token（不含用户原对话）
+- 计量边界：仅在插件自己 ctx.agents.create 的 setup 中监听该 Agent 的 agent/assistant-stream，且显式比较 payload.agent 对象身份。母会话普通对话、其他子 Agent、安装前历史及个人日志都不读取/不计入；不从文本长度、费用、模型窗口或 requeststats 猜算 Token。
+- 本次按 dsh-doc 的 locate 文档，用 DSH_NODE_EXECUTABLE 指向的 Electron + ELECTRON_RUN_AS_NODE=1 查询 ASAR；实际 CLI 锚点为 app.asar/dsh/node_modules/@deepseek-ai/dsh（而非外层 desktop-runtime 目录），其 package.json 确认为 0.2.2-rc.5。以下源码均相对同一 app.asar/dsh/node_modules/@deepseek-ai/，没有使用 PATH 上另一份 DSH 或扫描 profile 日志。
+- API 证据：dsh-agent/src/runtime-types.ts:155-188 定义 frame.start/chunk/end 与 attemptId、chunk.index、end.outcome；:392-400 确认 agent/assistant-stream 为 scoped emit，payload 为 {agent, frame}。dsh-agent-loop/src/assistant-stream.ts:37-70 以 `${sessionId}:${attemptCounter}` 生成宿主原生 attemptId，start 在首个 chunk 前；:78-108 覆盖 committed 与 abandoned end。插件使用此原生 attemptId 的 SHA-256 截断哈希作为非敏感 requestId，不用 turn/step 代替请求身份（重试可共用 turn/step）。
+- 每次实际流请求独立计量：dsh-agent-loop/src/agent.ts:485-569 每次重试新建 AssistantStreamAttempt；失败/取消也 settle 到 assistant/attempt 或 interrupted assistant/message，成功在 :580-588 settle；dsh-session/src/types.ts:349-363 表明 assistant/message 的 usage 在 event.data.usage，不在 message.usage，assistant/attempt 则通过 stream 中的原生 usage chunk 保留失败请求用量。因此只监听最终 assistant/message 会漏重试/失败，本实现改用同一请求的原生 live frame 流，不额外读取或重放日志。
+- 准确数值形状：dsh-llm/src/types.ts:174-196 的 TokenUsage 为 {inputTokens, outputTokens, totalTokens?, cacheReadTokens?, cacheWriteTokens?, reasoningTokens?}。这里 inputTokens 是未缓存输入，cacheRead/cacheWrite 与其互斥；转换给 IdeaLoom 时 inputTokens = 原生 inputTokens + cacheReadTokens + cacheWriteTokens，cachedInputTokens = 原生 cacheReadTokens（缓存命中，是转换后输入的子集，不再次相加），outputTokens 直接保留。reasoningTokens 是输出细分，不叠加。totalTokens 保留原生一致总数；原生省略总数时仅对准确计数做加法，不估算。
+- 同一 attempt 内 usage 是 whole-call 最新值替换，不把多个 usage chunk 相加（dsh-agent-loop/src/assistant-stream.ts:126-129；dsh-llm/src/assembler.ts:85-86）。按 attemptId 与 chunk.index 去重，重复 start/end/chunk 不重复计费；每个 retry 单独记录。只有非负 safe integer 的完整输入/输出及一致可表示的总数才入账；原生缺失、不完整、非法或不一致用量记录 usage:null，表示“缺失”，不伪造 0。原生明确报告双 0 才是准确 0。
+- 每个 extract 的 finally 在取消/销毁完成后 await connector usage deepseek-harness -，JSON stdin 为 {requestId,usage}；与 publish 完全独立。模型报错、取消、无价值内容、JSON 无效、图谱校验失败或连接断开时，已观测的真实用量仍提交。监听器保留至 handle.dispose 完成，以接收最终取消结算；宿主 dsh-agent-loop/src/index.ts:490-526 确认 dispose 先取消并等待 idle，再卸载 scope。统计写入失败被隔离，不影响整理或普通聊天。
+- 总账由后端按同 connection + requestId 去重；usage 不改变连接状态或 snapshot.updatedAt，不把断开的旧连接重新激活；未 attach 时拒绝。插件不把统计夹带到 publish，否则失败请求费用会丢失。
+- 覆盖与限制：仅计宿主已经发出 start 的流请求；准备/路由验证在 start 前失败，不冒充一次模型请求。start 后没有完整 usage 的请求计为缺失；尚未收尾的 start 在 finally 仍以已收到的准确 usage 或 null 记录。进程被强杀、宿主未交付的 usage、connector 持续写失败均不能声称已完整计费；本实现不为补账扫描历史、不自动估算、也无持久化重试队列。第三方适配器未遵循本版本原生计数契约的情况须另外核查。
+- 隔离验证：test/dsh-token.test.js 覆盖互斥缓存转换/安全整数/完整性、重复与多 attempt/重试、失败/取消/abandoned/无 usage、dispose 结算、统计 CLI 失败仍可 publish，以及排除母会话用量。测试使用模拟原生 frame/Agent 与内存 connector，不安装/启用/更改 profile，不产生真实模型调用，不能替代新版本部署后的真实新会话验证。
+
+真实新会话验证（禁止伪造）
+1. 插件真正生效后，新开普通真实用户会话，完成含有有价值、非敏感信息的一轮交流。不得使用安装中途的轮次、虚构用户消息、手动 publish、伪造 turn/end、模拟 worker、测试回执或重放旧对话冒充自动接入验证。
+2. 在正确私有根目录检查新的 dsh-native-status.json：应有 verified-native-publish、新的时间/本轮原生 turn 标识、哈希 session 标识、connection 和 topicsChanged。仅 listening-unverified、native-turn-queued、processing 或历史 lastVerified 不证明最新轮次成功。skipped-sensitive-turn、failed、not-connected、connection-changed 等须如实说明。
+3. 用 connector read deepseek-harness 读回匹配连接身份和 connected 状态；对 topicsChanged 中主题逐个 read 并核对 revision。插件已自动做读回，不需要也不允许为凑成功再人工 publish。自然无价值轮次可为空变更，不能据此声称卡片内容渲染验证通过。
+4. 在 IdeaLoom App 左下角核对本轮回执，再核对相应主题与修订。不能查看 App 时说明“画布待核对”。
+5. 要声称跨目录或无项目可用，分别在不同目录、无项目普通新会话重复真实验证。源码无目录过滤只说明设计范围，不替代实机覆盖。记录实际宿主/版本/profile/模型与本次验证范围；不得泛化为所有版本。
+
+停用、卸载、保留图谱
+1. 先用宿主原有管理器停用插件行/bundle，等待实际卸载和 stopped 回执；若返回需重启，先完成要求，不只更改 saved 状态。
+2. 再用已保留包内 connector 执行：
+    node /absolute/path/package/runtime/harness-connect.mjs detach deepseek-harness
+   它断开连接，保留已存主题。要删插件包时先完成 detach；之后按宿主管理器 remove_bundle，target 使用精确包名 @local/idealoom-dsh-native。具体停用行 ID 从只读清单取，不猜测。
+3. 不删除 ~/IdeaLoom、capture.sqlite、其他连接或已归档知识。断开连接不会卸载宿主代码，单独卸载插件也可能留下旧 connected，需要区分处理。
+4. 卸载取消未完成整理及 POSIX connector 进程组；已提交发布不可回滚。事务会拒绝 disconnected，插件发布前复查连接时间，但没有原子 generation token。不要让旧任务运行时快速 detach/attach；先停用、确认 stopped，避免重接竞态。历史成功回执不应掩盖最近失败。
+
+发行维护与验证边界
+- 主构建接口为 integrations/dsh-native/distribution.json：artifact、harness、generated 映射和 requiredFiles。构建最新 dist/harness-connect.mjs 后，在 staging 中替换 package/runtime/harness-connect.mjs；以当前 public/snapshot.js 替换 package/snapshot.js，再 npm pack --ignore-scripts。
+- tgz 必须包含完整 runtime：它嵌入存储/服务/网页模块，不从源码目录或旧安装回找。分发 builder 应验证 tgz 内生成文件与本次构建逐字节相同，并输出 SHA256SUMS；不能只改文档却继续分发旧 connector。更新 Host 代码仍需按宿主规定重载/重启和真实验证。
+- test/dsh-distribution.test.js 的隔离测试检查实际 npm pack 清单、换目录加载、运行时选择和私有回执路径，以及自包含 connector 存储启动。它不安装或启用 profile、不调用模型、不伪造真实发布；通过并不证明实时原生事件、真实模型提取或App 显示成功。
+- 复核交付时分别报告：已存在实现、包分发完整性/便携性测试、当前挂载状态、真实新会话后端验证、App 和跨目录验证。没有做的项明确未验证，不能把用户报告或测试夹具包装成已完成的实机验收。
+
+1.0.7 新增 idealoom_recall，在支持注册工具的宿主中，供当前用户明确要求回顾时检索。不要让轮后整理子 Agent 使用。接续权限与返回值详见原生协议。须通过真实会话核对工具发现和读回。

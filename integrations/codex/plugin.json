@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "idealoom",
+  "version": "0.1.9",
+  "description": "Local topic graphs from new Codex conversations, with explicit consent and native hook review.",
+  "author": { "name": "IdeaLoom" },
+  "keywords": ["notes", "local", "knowledge-graph"],
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/hooks.json",
+      "onboardingSkill": "./skills/setup/SKILL.md",
+      "interface": {
+        "displayName": "IdeaLoom",
+        "shortDescription": "Local conversation topic graphs",
+        "longDescription": "Manually installed local Codex desktop plugin. Requires explicit capture setup, Node.js 24+, and native hook review. Preview 0.1.9 distinguishes capture from processing failures and includes suggested ideas (verify in a fresh session). Live capture was verified on macOS through 0.1.6 with the app’s bundled CLI and through 0.1.5 for a manually sent desktop follow-up plus the bundled CLI.",
+        "developerName": "IdeaLoom",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "defaultPrompt": ["Set up IdeaLoom after explaining capture scope and native hook review."]
+      }
+    }
+  }
+}

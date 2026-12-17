@@ -1,0 +1,38 @@
+IdeaLoom · Claude Code 接入指南 · 0.1.1 预览
+
+macOS 接入目标为本机 IdeaLoom App。核对 Harness 与 App 使用同一用户，默认主题目录为 ~/IdeaLoom，私有状态在 ~/.idealoom。目录不一致时先说明差异，不擅自迁移。接入命令设置 IDEALOOM_NO_OPEN=1。App 直接读取本机快照，无需打开或返回 viewerUrl。分别验证新会话的自动整理回执和 App 中的主题，不用配置结果或网站状态代替真实验证。
+
+只为当前本机 Claude Code 操作。先核对客户端、版本、用户配置与授权，检查同一发行目录的 harness-catalog.json 中 claude-code 条目及 harness-verification.txt。
+模型名 Claude 不能证明宿主身份。网页、云端会话和 Windows 未适配。新会话实机验证仍待完成。
+
+一、适用范围
+• 使用本机 Claude Code CLI（claude）或 Claude 桌面端中的 Claude Code 会话。采集写入用户级 ~/.claude/settings.json 的 UserPromptSubmit、Stop、StopFailure Hook。
+• 按 session_id 配对提问与 last_assistant_message。不读取 transcript 文件、附件或思考过程。子代理 Stop 忽略。
+• 需要 macOS / Linux、Node.js 24+，以及已登录且支持 --print、--json-schema、--output-format json、--bare、--tools、--permission-mode 的 claude CLI。
+• 只读检查 ~/.claude/settings.json 是否已有 IdeaLoom Hook。已有 ~/.idealoom/claude-code.json 时核实 script 路径与来源，在可信安装目录执行下方 inspect。兼容且已启用时复用。
+
+二、试用前取得明确同意
+• 说明此预览尚未完成原生新会话验收。Hook 在本机用户配置下对各项目 Claude Code 会话生效。只处理启用后的对话；提问和回答暂存在 ~/.idealoom/capture.sqlite，完成后清除对应待处理正文。图谱保存在 ~/IdeaLoom。
+• 后台使用 claude CLI（--bare，跳过 Hook）默认模型整理本轮文本和相关图谱片段，可能产生费用。未经同意不得安装或迁移。
+• macOS 可使用 IdeaLoom Connect 的「Claude Code」入口，确认后写入 Hook 并打开 Claude。终端或 Linux 请复制本卡片接入指令。
+
+三、Agent 安装
+• 仅在 distribution.downloadsAvailable 为 true 时，从与本指南相同的可信发行目录下载 idealoom-claude-code.tgz 和 SHA256SUMS，核对 SHA-256。
+• 解包前检查条目为 package/ 下安全相对路径。核对 package/package.json 为 @local/idealoom-claude-code 0.1.1。解到新的用户私有目录，保留整个 package/。
+• 查看配置
+  node integrations/claude-code/capture.js inspect
+• 获准后
+  node integrations/claude-code/capture.js enable
+• 迁移旧安装时追加 --migrate。只合并 IdeaLoom 的三个 Hook，保留用户其他设置。来源不明或冲突时停止。
+• 首次返回 configured，仍待验证。重启或新开 Claude Code 会话后，用真实普通对话验证。
+
+四、验证与停用
+• 新开真实对话，正常讨论一项有依据的决定。核对 Hook 触发、自动回执和IdeaLoom App 画布：
+  node harness-connect.mjs read claude-code
+• 断开时
+  node integrations/claude-code/capture.js disable
+  仅撤销本接入 Hook，保留图谱和其他设置。
+
+参考
+https://code.claude.com/docs/en/hooks
+https://code.claude.com/docs/en/plugins

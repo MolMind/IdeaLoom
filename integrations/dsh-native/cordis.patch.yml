@@ -1,0 +1,4 @@
+- insert:
+    - id: idealoom-dsh-native
+      name: '@local/idealoom-dsh-native'
+      config: {}

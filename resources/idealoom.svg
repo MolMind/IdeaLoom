@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <title>IdeaLoom · iL</title>
+  <defs>
+    <linearGradient id="violet" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#9679FF"/>
+      <stop offset="1" stop-color="#6246E8"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="1" x2="0" y2="0">
+      <stop stop-color="#343CC2"/>
+      <stop offset=".7" stop-color="#5079F4"/>
+      <stop offset="1" stop-color="#9679FF"/>
+    </linearGradient>
+    <linearGradient id="underpass" gradientUnits="userSpaceOnUse" x1="44" y1="60" x2="67" y2="83">
+      <stop stop-color="#221252" stop-opacity="0"/>
+      <stop offset=".34" stop-color="#221252" stop-opacity=".52"/>
+      <stop offset=".62" stop-color="#221252" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#221252" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="#F6F2EF"/>
+  <g stroke-width="11" stroke-linecap="round">
+    <path d="M78 25C55 25 43 94 72 94Q86 94 103 77" stroke="url(#blue)"/>
+    <path d="M78 25C55 25 43 94 72 94Q86 94 103 77" stroke="url(#underpass)"/>
+    <path d="M36.6 42L24 84Q21 99 38 90C67 74 99 25 78 25" stroke="url(#violet)"/>
+  </g>
+</svg>
