@@ -2,7 +2,7 @@
   <img src="assets/IdeaLoom-1024.png" width="80" alt="IdeaLoom">
   <h1>IdeaLoom · 思织图谱</h1>
   <p><strong>从 AI 对话里，找回每个决定的来龙去脉。</strong></p>
-  <p><a href="README.en.md">English</a> · <a href="https://molmind.cn/ideaLoom/?lang=zh">官网</a> · <a href="https://molmind.cn/ideaLoom/docs?lang=zh">文档中心</a> · <a href="LICENSE">MIT</a></p>
+  <p><a href="README.en.md">English</a> · <a href="https://molmind.cn/ideaLoom/?lang=zh">官网</a> · <a href="https://molmind.cn/ideaLoom/IdeaLoom-macOS-preview.dmg">下载 Mac 版</a> · <a href="https://molmind.cn/ideaLoom/docs?lang=zh">文档中心</a></p>
 </div>
 
 IdeaLoom 是一款原生 macOS 应用，能把分散在多次 AI 对话里的想法按主题自动整理成图谱。随着讨论深入，你可以在同一张画布上看到一个想法如何变成决定。
@@ -16,8 +16,24 @@ IdeaLoom 是一款原生 macOS 应用，能把分散在多次 AI 对话里的想
 
 ## 快速开始
 
-- **[在官网下载 IdeaLoom](https://molmind.cn/ideaLoom/?lang=zh)**　支持搭载 Apple 芯片或 Intel 处理器的 Mac，需 macOS 13 或更高版本。首次打开即可浏览示例画布。
-- **[打开文档中心](https://molmind.cn/ideaLoom/docs?lang=zh)**　了解如何整理旧对话、阅读图谱，以及把新的讨论补充到已有主题中。
+1. [在官网下载 IdeaLoom](https://molmind.cn/ideaLoom/?lang=zh)。支持搭载 Apple 芯片或 Intel 处理器、运行 macOS 13 或更高版本的 Mac。打开安装镜像，把 IdeaLoom 拖入「应用程序」。
+2. 首次打开可以先看示例画布。沿主线读一遍，再点开一条分支，看看一个决定是如何产生的。
+3. 在[快速接入](https://molmind.cn/ideaLoom/docs?lang=zh#quick-start)中选择你使用的 AI 工具，按提示完成授权。想从一段[旧对话](https://molmind.cn/ideaLoom/docs?lang=zh#history)开始，也可以在原会话里发起整理。
+
+## 主要功能
+
+| 想做的事 | 在 IdeaLoom 里怎么做 |
+| --- | --- |
+| 把分散的想法放在一起 | 接入常用 AI 工具，让有关联的讨论逐步汇入同一个主题 |
+| 回看一个决定 | 沿主线找到结论，点开相邻卡片，查看当时的依据与疑问 |
+| 找回搁置的方案 | 用关键词搜索主题或卡片，回到相关内容的位置 |
+| 整理自己的画布 | 拖动卡片调整位置，按需要自动排布、置顶或归档主题 |
+
+## 从记录到共同构想
+
+当你谈起一颗只有一间房子的小星球，IdeaLoom 能否一边听，一边把画面、疑问和可能性留在画布上？几个月后，如果另一个项目恰好解决了当时的难题，它又该何时提醒你？
+
+这是我们正在探索的方向。我们希望未来你能跟着一条灵感走远，随时回到原来的问题，也能从创作伙伴「屿」的故事里借一笔，继续自己的版本。当前可用功能请看[使用文档](https://molmind.cn/ideaLoom/docs?lang=zh)。
 
 ## 数据与隐私
 
@@ -27,4 +43,4 @@ IdeaLoom 是一款原生 macOS 应用，能把分散在多次 AI 对话里的想
 
 ---
 
-IdeaLoom 采用 [MIT 许可证](LICENSE)。[Tabler 图标](resources/tabler-icons.svg)保留原作者的 MIT 声明。各产品名称和标志归各自权利人所有。
+IdeaLoom 由 [MolMind](https://github.com/MolMind) 制作。本仓库用于产品介绍、演示与使用导航。见[仓库分工](docs/README.md)和[本仓库许可](LICENSE)。各产品名称和标志归各自权利人所有。

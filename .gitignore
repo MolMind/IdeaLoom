@@ -20,7 +20,3 @@ node_modules/
 .idealoom*
 /Applications/
 /~/
-/native/release/
-/connect/release/*
-!/connect/release/.gitkeep
-/integrations/dsh-native/runtime/
